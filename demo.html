@@ -10,10 +10,11 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div class="stub"><div>загрузка…</div></div></div>
 <script>window.DEMO=1</script>
 <script src="config.js"></script>
 <script src="sound.js"></script>
 <script src="shell.js"></script>
+<script>setTimeout(function(){if(!window.Gift)document.getElementById("app").innerHTML='<div class="stub"><div>Не загрузились основные файлы<small>Открой check.html: он покажет, чего не хватает</small></div></div>'},3500)</script>
 </body>
 </html>
