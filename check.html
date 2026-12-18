@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Проверка файлов</title>
+<style>body{margin:0;padding:20px;background:#0a0705;color:#f3e6c8;font:16px/1.5 system-ui,sans-serif}h1{font-size:1.2rem;color:#ffd27a}.r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f2b84b33}.ok{color:#7ddc9a}.no{color:#ff7a7a}p{opacity:.7;font-size:.9rem}</style></head>
+<body><h1>Проверка файлов сайта</h1><div id="l">проверяю…</div><p>Красное значит, что файла нет в репозитории или он лежит не там. Файлы из папки modules нужно создавать вместе с папкой.</p>
+<script>
+var F=["index.html","theme.css","config.js","sound.js","shell.js","modules/door/door.js","modules/door/door.css"];
+Promise.all(F.map(function(f){return fetch(f+"?c="+Date.now(),{cache:"no-store"}).then(function(r){return[f,r.ok&&r.status===200?(r.headers.get("content-type")||"").indexOf("html")>-1&&f.slice(-5)!==".html"?0:1:0]}).catch(function(){return[f,0]})})).then(function(a){
+document.getElementById("l").innerHTML=a.map(function(x){return '<div class="r"><span>'+x[0]+'</span><span class="'+(x[1]?"ok":"no")+'">'+(x[1]?"есть":"нет")+'</span></div>'}).join("")});
+</script></body></html>
