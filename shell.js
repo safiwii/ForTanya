@@ -5,10 +5,13 @@
     C, dev: location.search.includes('dev') || !!window.DEMO,
     on: (e, f) => (bus[e] = bus[e] || []).push(f),
     emit: (e, d) => (bus[e] || []).forEach(f => f(d)),
-    load(name) {
+    load(name) {   // ищем файлы модуля в modules/<имя>/, а если там нет, в корне
       return new Promise((res, rej) => {
-        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `modules/${name}/${name}.css`; document.head.append(l);
-        const s = document.createElement('script'); s.src = `modules/${name}/${name}.js`; s.onload = res; s.onerror = () => rej(new Error(`modules/${name}/${name}.js`)); document.body.append(s);
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `modules/${name}/${name}.css`;
+        l.onerror = () => { l.onerror = null; l.href = `${name}.css`; }; document.head.append(l);
+        const js = (p, alt) => { const s = document.createElement('script'); s.src = p; s.onload = res;
+          s.onerror = () => { s.remove(); alt ? js(alt) : rej(new Error(`modules/${name}/${name}.js`)); }; document.body.append(s); };
+        js(`modules/${name}/${name}.js`, `${name}.js`);
       });
     }
   };
